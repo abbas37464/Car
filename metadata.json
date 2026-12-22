@@ -1,0 +1,10 @@
+{
+  "name": "Remix Easy fault",
+  "description": "منصة ذكية لتشخيص أعطال السيارات بنماذج ذكاء اصطناعي مجانية ومدفوعة مع تكامل نماذج Google والبحث المباشر والعمل دون اتصال.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

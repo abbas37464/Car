@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cairo', 'Tajawal', sans-serif;
+    --font-body: 'Tajawal', 'Cairo', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Dynamic theme tokens updated live by themes.ts */
+    --ef-accent: #d4a64a;
+    --ef-accent-hover: #e4bd68;
+    --ef-accent-soft: rgba(212, 166, 74, 0.16);
+    --ef-accent-text: #f1d082;
+    --ef-accent-on: #14110b;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury Circle-Free Scattered Golden "Ef" Monogram & Welcome Motion (compositor-only) */
+@keyframes ef-emblem-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ef-letter-e-drift {
+  0% {
+    opacity: 0;
+    transform: translate(-22px, -16px) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes ef-letter-f-drift {
+  0% {
+    opacity: 0;
+    transform: translate(22px, 18px) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes ef-dust-twinkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+}
+
+@keyframes ef-mote-float {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(0) scale(0.85);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translateY(-10px) scale(1.2);
+  }
+}
+
+@keyframes ef-settle-corner {
+  0% {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.22) translate(42vw, -42vh);
+  }
+}
+
+@keyframes ef-sheen-sweep {
+  0% {
+    transform: translateX(-110px) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateX(185px) skewX(-22deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(185px) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ef-aura-pulse {
+  0%, 100% {
+    transform: translateY(-50%) rotate(-12deg) scale(0.96);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translateY(-50%) rotate(-12deg) scale(1.06);
+    opacity: 0.42;
+  }
+}
+
+@keyframes ef-caption-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ef-emblem-enter {
+  animation: ef-emblem-enter 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ef-letter-e-drift {
+  transform-origin: 50px 60px;
+  animation: ef-letter-e-drift 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ef-letter-f-drift {
+  transform-origin: 102px 72px;
+  animation: ef-letter-f-drift 1120ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.ef-dust-group {
+  transform-origin: center;
+  animation: ef-dust-twinkle 1300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ef-mote-float {
+  animation: ef-mote-float 2.4s ease-in-out infinite;
+}
+
+.ef-settle-to-corner {
+  animation: ef-settle-corner 560ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.ef-sheen-rect {
+  animation: ef-sheen-sweep 1700ms cubic-bezier(0.22, 1, 0.36, 1) 240ms infinite;
+}
+
+.ef-aura-pulse {
+  animation: ef-aura-pulse 2200ms ease-in-out infinite;
+}
+
+.ef-caption-enter {
+  animation: ef-caption-enter 750ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+/* Official-style Google Sign-In button */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #0f172a;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  height: 44px;
+  padding: 0 20px;
+  position: relative;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.gsi-material-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.dark .gsi-material-button {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark .gsi-material-button:hover:not(:disabled) {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+.gsi-material-button-icon {
+  height: 20px;
+  width: 20px;
+  flex-shrink: 0;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
